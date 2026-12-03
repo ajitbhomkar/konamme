@@ -486,6 +486,13 @@ function Retreat() {
 
 // ── Testimonial ────────────────────────────────────
 function Testimonial() {
+  const [active, setActive] = useState(null)
+  useEffect(() => {
+    if (!active) return
+    const onKey = e => { if (e.key === 'Escape') setActive(null) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [active])
   return (
     <section id="testimonials" style={{ padding: '6rem 2rem', background: 'var(--cream-mid)' }}>
       <div style={{ maxWidth: 'var(--max-w)', margin: '0 auto' }}>
@@ -538,9 +545,57 @@ function Testimonial() {
             }}>
               {testimonial.author ? `${testimonial.author} · ` : ''}{testimonial.detail}
             </figcaption>
+
+            {testimonial.cards?.length > 0 && (
+              <div style={{ marginTop: '1.8rem' }}>
+                <p style={{ fontSize: '0.72rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '0.8rem' }}>
+                  The guest's original note
+                </p>
+                <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+                  {testimonial.cards.map((card, i) => (
+                    <button
+                      key={i}
+                      onClick={() => setActive(card)}
+                      aria-label={`Enlarge ${card.alt}`}
+                      style={{
+                        padding: 0, border: '1px solid rgba(139,107,74,0.3)', background: 'none',
+                        cursor: 'zoom-in', width: 110, height: 140, overflow: 'hidden',
+                        boxShadow: '0 6px 18px rgba(26,46,26,0.12)',
+                        transition: 'transform var(--transition)',
+                      }}
+                      onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)' }}
+                      onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)' }}
+                    >
+                      <img src={card.src} alt={card.alt} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block' }} />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </figure>
         </div>
       </div>
+      {active && (
+        <div
+          role="dialog" aria-modal="true" aria-label={active.alt}
+          onClick={() => setActive(null)}
+          style={{
+            position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(0,0,0,0.92)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem',
+          }}
+        >
+          <img src={active.src} alt={active.alt} onClick={e => e.stopPropagation()}
+            style={{ maxWidth: '90vw', maxHeight: '88vh', objectFit: 'contain' }} />
+          <button
+            onClick={() => setActive(null)} aria-label="Close"
+            style={{
+              position: 'fixed', top: '1.5rem', right: '1.5rem', width: 40, height: 40, borderRadius: '50%',
+              background: 'rgba(255,255,255,0.1)', border: 'none', color: '#fff', fontSize: '1.2rem', cursor: 'pointer',
+            }}
+          >✕</button>
+        </div>
+      )}
+
       <style>{`
         @media (max-width: 860px) {
           .testimonial-grid { grid-template-columns: 1fr !important; gap: 3rem !important; }

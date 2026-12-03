@@ -264,4 +264,8 @@ export const testimonial = {
   ],
   author: '',          // add the guest's name here if they're happy to be named
   detail: '20-day Ayurvedic wellness stay',
+  cards: [
+    { src: '/images/testimonial-card-1.jpg', alt: 'Original review card from the guest, part 1' },
+    { src: '/images/testimonial-card-2.jpg', alt: 'Original review card from the guest, part 2' },
+  ],
 }
