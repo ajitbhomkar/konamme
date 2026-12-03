@@ -250,3 +250,18 @@ export const team = [
     photo: null,
   },
 ]
+
+export const testimonial = {
+  image: '/images/testimonial-guest.jpg',
+  imageAlt: 'A guest smiling at a garden table among the trees at Konamme Wellness Valley',
+  highlight: 'My stay at Konamme Center was a truly unique and enriching experience!',
+  paragraphs: [
+    'I spent 20 days dedicated to restoring my physical and emotional well-being through a carefully designed programme of treatments tailored to my individual needs.',
+    'I can only express my deepest gratitude for the professionalism, kindness, dedication, and warm hospitality I received throughout my stay. From the very first moment, the Konamme couple made me feel at home.',
+    'The cuisine also deserves special recognition for its outstanding quality, thoughtful preparation, and careful attention to my specific dietary needs.',
+    'By the end of my stay, I undoubtedly felt so much better, with a wonderful sense of lightness, balance, and well-being, and the certainty of having experienced the true benefits of authentic Ayurvedic treatments.',
+    'An experience I will always remember with deep gratitude and one that I wholeheartedly recommend!',
+  ],
+  author: '',          // add the guest's name here if they're happy to be named
+  detail: '20-day Ayurvedic wellness stay',
+}

@@ -3,7 +3,7 @@ import Navbar from './components/Navbar'
 import Hero from './sections/Hero'
 import {
   siteConfig, introBand, about, services,
-  programs, conditions, retreat, gallery, nearby, team,
+  programs, conditions, retreat, gallery, nearby, team, testimonial,
 } from './data'
 
 // ── Scroll Reveal Hook ─────────────────────────────
@@ -478,6 +478,73 @@ function Retreat() {
         @media (max-width: 768px) {
           .retreat-grid { grid-template-columns: 1fr !important; }
           .retreat-content { padding: 3rem 1.5rem !important; }
+        }
+      `}</style>
+    </section>
+  )
+}
+
+// ── Testimonial ────────────────────────────────────
+function Testimonial() {
+  return (
+    <section id="testimonials" style={{ padding: '6rem 2rem', background: 'var(--cream-mid)' }}>
+      <div style={{ maxWidth: 'var(--max-w)', margin: '0 auto' }}>
+        <div className="reveal" style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
+          <span className="section-label">Guest Stories</span>
+          <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)' }}>In Their Words</h2>
+        </div>
+
+        <div className="reveal testimonial-grid" style={{
+          display: 'grid', gridTemplateColumns: '5fr 7fr', gap: '4rem', alignItems: 'center',
+        }}>
+          <div style={{ position: 'relative', isolation: 'isolate', marginRight: '1.2rem' }}>
+            <img
+              src={testimonial.image}
+              alt={testimonial.imageAlt}
+              loading="lazy"
+              style={{
+                width: '100%', aspectRatio: '4 / 5', objectFit: 'cover',
+                objectPosition: '45% center', display: 'block',
+              }}
+            />
+            <div aria-hidden="true" style={{
+              position: 'absolute', inset: '1.2rem -1.2rem -1.2rem 1.2rem',
+              border: '1px solid var(--gold)', zIndex: -1,
+            }} />
+          </div>
+
+          <figure style={{ margin: 0 }}>
+            <div aria-hidden="true" style={{
+              fontFamily: 'var(--font-display)', fontSize: '5rem', lineHeight: 0.6,
+              color: 'var(--gold)', marginBottom: '1rem',
+            }}>“</div>
+            <blockquote style={{ margin: 0 }}>
+              <p style={{
+                fontFamily: 'var(--font-display)', fontStyle: 'italic',
+                fontSize: 'clamp(1.4rem, 2.6vw, 1.9rem)', lineHeight: 1.35,
+                color: 'var(--dark)', marginBottom: '1.5rem',
+              }}>
+                {testimonial.highlight}
+              </p>
+              {testimonial.paragraphs.map((p, i) => (
+                <p key={i} style={{ color: 'var(--text)', fontSize: '0.95rem', lineHeight: 1.85, marginBottom: '1rem' }}>
+                  {p}
+                </p>
+              ))}
+            </blockquote>
+            <figcaption style={{
+              marginTop: '1.5rem', paddingTop: '1.2rem', borderTop: '1px solid rgba(139,107,74,0.25)',
+              fontSize: '0.75rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--earth)',
+            }}>
+              {testimonial.author ? `${testimonial.author} · ` : ''}{testimonial.detail}
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+      <style>{`
+        @media (max-width: 860px) {
+          .testimonial-grid { grid-template-columns: 1fr !important; gap: 3rem !important; }
+          .testimonial-grid img { aspect-ratio: 4 / 3 !important; }
         }
       `}</style>
     </section>
@@ -1000,6 +1067,7 @@ export default function App() {
         <Programs />
         <Conditions />
         <Retreat />
+        <Testimonial />
         <Gallery />
         <Nearby />
         <Team />
