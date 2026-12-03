@@ -251,21 +251,57 @@ export const team = [
   },
 ]
 
-export const testimonial = {
-  image: '/images/testimonial-guest.jpg',
-  imageAlt: 'A guest smiling at a garden table among the trees at Konamme Wellness Valley',
-  highlight: 'My stay at Konamme Center was a truly unique and enriching experience!',
-  paragraphs: [
-    'I spent 20 days dedicated to restoring my physical and emotional well-being through a carefully designed programme of treatments tailored to my individual needs.',
-    'I can only express my deepest gratitude for the professionalism, kindness, dedication, and warm hospitality I received throughout my stay. From the very first moment, the Konamme couple made me feel at home.',
-    'The cuisine also deserves special recognition for its outstanding quality, thoughtful preparation, and careful attention to my specific dietary needs.',
-    'By the end of my stay, I undoubtedly felt so much better, with a wonderful sense of lightness, balance, and well-being, and the certainty of having experienced the true benefits of authentic Ayurvedic treatments.',
-    'An experience I will always remember with deep gratitude and one that I wholeheartedly recommend!',
-  ],
-  author: '',          // add the guest's name here if they're happy to be named
-  detail: '20-day Ayurvedic wellness stay',
-  cards: [
-    { src: '/images/testimonial-card-1.jpg', alt: 'Original review card from the guest, part 1' },
-    { src: '/images/testimonial-card-2.jpg', alt: 'Original review card from the guest, part 2' },
-  ],
-}
+// ─────────────────────────────────────────────────────
+//  GUEST STORIES
+//  To add a new story: put its pictures in public/images/
+//  and copy one block below. Newest story first.
+//
+//  name       – guest's name ('' to keep anonymous)
+//  detail     – short line under the name, e.g. '20-day Ayurveda stay'
+//  photo      – main picture shown large (guest photo OR a results chart)
+//  photoFit   – 'cover' for a normal photo, 'contain' for a chart/report
+//               so nothing is cropped
+//  highlight  – one short line shown big in italics
+//  paragraphs – the rest of the story (optional)
+//  results    – optional list of short "before → after" outcomes
+//  extras     – optional extra pictures (review cards, reports),
+//               shown as small thumbnails that open full-screen
+// ─────────────────────────────────────────────────────
+export const stories = [
+  {
+    name: 'Luis',
+    detail: '20-day Ayurvedic wellness stay',
+    photo: '/images/testimonial-guest.jpg',
+    photoAlt: 'Luis smiling at a garden table among the trees at Konamme Wellness Valley',
+    photoFit: 'cover',
+    photoPosition: '45% center',
+    highlight: 'My stay at Konamme Center was a truly unique and enriching experience!',
+    paragraphs: [
+      'I spent 20 days dedicated to restoring my physical and emotional well-being through a carefully designed programme of treatments tailored to my individual needs.',
+      'I can only express my deepest gratitude for the professionalism, kindness, dedication, and warm hospitality I received throughout my stay. From the very first moment, the Konamme couple made me feel at home.',
+      'The cuisine also deserves special recognition for its outstanding quality, thoughtful preparation, and careful attention to my specific dietary needs.',
+      'By the end of my stay, I undoubtedly felt so much better, with a wonderful sense of lightness, balance, and well-being, and the certainty of having experienced the true benefits of authentic Ayurvedic treatments.',
+      'An experience I will always remember with deep gratitude and one that I wholeheartedly recommend!',
+    ],
+    extras: [
+      { src: '/images/testimonial-card-1.jpg', alt: "Luis's original review card, part 1" },
+      { src: '/images/testimonial-card-2.jpg', alt: "Luis's original review card, part 2" },
+    ],
+  },
+  {
+    name: '',
+    detail: 'Posture progress · 20 days',
+    photo: '/images/story-posture-report.jpg',
+    photoAlt: 'Side-by-side back photos from today and 20 days ago, with lines marking spine, shoulder and hip alignment',
+    photoFit: 'contain',
+    highlight: 'Visible change in posture after 20 days.',
+    paragraphs: [
+      'We photographed this guest from behind on arrival and again after 20 days, and marked the spine, shoulders and hips on both photos to compare them.',
+    ],
+    results: [
+      { area: 'Spine',     before: 'Slight S-curve',          after: 'Straighter, more even' },
+      { area: 'Shoulders', before: 'Left shoulder higher',    after: 'More level' },
+      { area: 'Hips',      before: 'Right hip higher',        after: 'More even' },
+    ],
+  },
+]

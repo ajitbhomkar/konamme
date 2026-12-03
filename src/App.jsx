@@ -3,7 +3,7 @@ import Navbar from './components/Navbar'
 import Hero from './sections/Hero'
 import {
   siteConfig, introBand, about, services,
-  programs, conditions, retreat, gallery, nearby, team, testimonial,
+  programs, conditions, retreat, gallery, nearby, team, stories,
 } from './data'
 
 // ── Scroll Reveal Hook ─────────────────────────────
@@ -484,110 +484,198 @@ function Retreat() {
   )
 }
 
-// ── Testimonial ────────────────────────────────────
-function Testimonial() {
-  const [active, setActive] = useState(null)
+// ── Guest Stories ──────────────────────────────────
+function Stories() {
+  const [index, setIndex] = useState(0)
+  const [zoomed, setZoomed] = useState(null)
+  const count = stories.length
+  const story = stories[index]
+  const go = step => setIndex(i => (i + step + count) % count)
+
   useEffect(() => {
-    if (!active) return
-    const onKey = e => { if (e.key === 'Escape') setActive(null) }
+    if (!zoomed) return
+    const onKey = e => { if (e.key === 'Escape') setZoomed(null) }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [active])
+  }, [zoomed])
+
+  if (!count) return null
+  const isChart = story.photoFit === 'contain'
+
+  const navBtn = {
+    width: 44, height: 44, borderRadius: '50%',
+    border: '1px solid var(--earth-light)', background: 'transparent',
+    color: 'var(--forest)', fontSize: '1.1rem', cursor: 'pointer',
+    transition: 'all var(--transition)',
+  }
+  const smallLabel = { fontSize: '0.72rem', letterSpacing: '0.16em', textTransform: 'uppercase' }
+
   return (
-    <section id="testimonials" style={{ padding: '6rem 2rem', background: 'var(--cream-mid)' }}>
+    <section id="stories" style={{ padding: '6rem 2rem', background: 'var(--cream-mid)' }}>
       <div style={{ maxWidth: 'var(--max-w)', margin: '0 auto' }}>
         <div className="reveal" style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
           <span className="section-label">Guest Stories</span>
           <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)' }}>In Their Words</h2>
         </div>
 
-        <div className="reveal testimonial-grid" style={{
-          display: 'grid', gridTemplateColumns: '5fr 7fr', gap: '4rem', alignItems: 'center',
-        }}>
-          <div style={{ position: 'relative', isolation: 'isolate', marginRight: '1.2rem' }}>
-            <img
-              src={testimonial.image}
-              alt={testimonial.imageAlt}
-              loading="lazy"
+        <div className="reveal" aria-roledescription="carousel" aria-label="Guest stories">
+          <div
+            key={index}
+            className="story-grid"
+            aria-live="polite"
+            style={{
+              display: 'grid', gridTemplateColumns: isChart ? '7fr 5fr' : '5fr 7fr',
+              gap: '4rem', alignItems: 'center', animation: 'storyIn 0.5s ease',
+            }}
+          >
+            {/* Main picture */}
+            <button
+              onClick={() => setZoomed({ src: story.photo, alt: story.photoAlt })}
+              aria-label={`Enlarge: ${story.photoAlt}`}
               style={{
-                width: '100%', aspectRatio: '4 / 5', objectFit: 'cover',
-                objectPosition: '45% center', display: 'block',
+                position: 'relative', isolation: 'isolate', marginRight: '1.2rem',
+                padding: 0, border: 'none', background: 'none', cursor: 'zoom-in', display: 'block',
               }}
-            />
-            <div aria-hidden="true" style={{
-              position: 'absolute', inset: '1.2rem -1.2rem -1.2rem 1.2rem',
-              border: '1px solid var(--gold)', zIndex: -1,
-            }} />
+            >
+              <img
+                src={story.photo}
+                alt={story.photoAlt}
+                loading="lazy"
+                style={{
+                  width: '100%', display: 'block',
+                  aspectRatio: isChart ? 'auto' : '4 / 5',
+                  objectFit: story.photoFit || 'cover',
+                  objectPosition: story.photoPosition || 'center',
+                  background: 'var(--white)',
+                }}
+              />
+              <span aria-hidden="true" style={{
+                position: 'absolute', inset: '1.2rem -1.2rem -1.2rem 1.2rem',
+                border: '1px solid var(--gold)', zIndex: -1,
+              }} />
+            </button>
+
+            {/* Words */}
+            <figure style={{ margin: 0 }}>
+              <div aria-hidden="true" style={{
+                fontFamily: 'var(--font-display)', fontSize: '5rem', lineHeight: 0.6,
+                color: 'var(--gold)', marginBottom: '1rem',
+              }}>“</div>
+              <blockquote style={{ margin: 0 }}>
+                <p style={{
+                  fontFamily: 'var(--font-display)', fontStyle: 'italic',
+                  fontSize: 'clamp(1.4rem, 2.6vw, 1.9rem)', lineHeight: 1.35,
+                  color: 'var(--dark)', marginBottom: '1.5rem',
+                }}>
+                  {story.highlight}
+                </p>
+                {story.paragraphs?.map((p, i) => (
+                  <p key={i} style={{ color: 'var(--text)', fontSize: '0.95rem', lineHeight: 1.85, marginBottom: '1rem' }}>
+                    {p}
+                  </p>
+                ))}
+              </blockquote>
+
+              {story.results?.length > 0 && (
+                <ul style={{ listStyle: 'none', margin: '1.2rem 0 0', borderTop: '1px solid rgba(139,107,74,0.25)' }}>
+                  {story.results.map((r, i) => (
+                    <li key={i} className="story-result" style={{
+                      display: 'grid', gridTemplateColumns: '6.5rem 1fr', gap: '1rem',
+                      padding: '0.8rem 0', borderBottom: '1px solid rgba(139,107,74,0.25)', fontSize: '0.9rem',
+                    }}>
+                      <span style={{ ...smallLabel, color: 'var(--earth)', paddingTop: '0.15rem' }}>{r.area}</span>
+                      <span>
+                        <span style={{ color: 'var(--text-muted)' }}>Before: {r.before}</span>
+                        <span aria-hidden="true" style={{ color: 'var(--gold)', margin: '0 0.6rem' }}>→</span>
+                        <span style={{ color: 'var(--forest)', fontWeight: 400 }}>Now: {r.after}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <figcaption style={{
+                ...smallLabel, marginTop: '1.5rem', paddingTop: '1.2rem',
+                borderTop: story.results?.length ? 'none' : '1px solid rgba(139,107,74,0.25)',
+                color: 'var(--earth)',
+              }}>
+                {story.name ? `${story.name} · ` : ''}{story.detail}
+              </figcaption>
+
+              {story.extras?.length > 0 && (
+                <div style={{ marginTop: '1.8rem' }}>
+                  <p style={{ ...smallLabel, color: 'var(--text-muted)', marginBottom: '0.8rem' }}>
+                    {story.extrasLabel || 'The guest’s original note'}
+                  </p>
+                  <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+                    {story.extras.map((img, i) => (
+                      <button
+                        key={i}
+                        onClick={() => setZoomed(img)}
+                        aria-label={`Enlarge: ${img.alt}`}
+                        style={{
+                          padding: 0, border: '1px solid rgba(139,107,74,0.3)', background: 'none',
+                          cursor: 'zoom-in', width: 110, height: 140, overflow: 'hidden',
+                          boxShadow: '0 6px 18px rgba(26,46,26,0.12)',
+                          transition: 'transform var(--transition)',
+                        }}
+                        onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)' }}
+                        onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)' }}
+                      >
+                        <img src={img.src} alt={img.alt} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block' }} />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </figure>
           </div>
 
-          <figure style={{ margin: 0 }}>
-            <div aria-hidden="true" style={{
-              fontFamily: 'var(--font-display)', fontSize: '5rem', lineHeight: 0.6,
-              color: 'var(--gold)', marginBottom: '1rem',
-            }}>“</div>
-            <blockquote style={{ margin: 0 }}>
-              <p style={{
-                fontFamily: 'var(--font-display)', fontStyle: 'italic',
-                fontSize: 'clamp(1.4rem, 2.6vw, 1.9rem)', lineHeight: 1.35,
-                color: 'var(--dark)', marginBottom: '1.5rem',
-              }}>
-                {testimonial.highlight}
-              </p>
-              {testimonial.paragraphs.map((p, i) => (
-                <p key={i} style={{ color: 'var(--text)', fontSize: '0.95rem', lineHeight: 1.85, marginBottom: '1rem' }}>
-                  {p}
-                </p>
-              ))}
-            </blockquote>
-            <figcaption style={{
-              marginTop: '1.5rem', paddingTop: '1.2rem', borderTop: '1px solid rgba(139,107,74,0.25)',
-              fontSize: '0.75rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--earth)',
-            }}>
-              {testimonial.author ? `${testimonial.author} · ` : ''}{testimonial.detail}
-            </figcaption>
-
-            {testimonial.cards?.length > 0 && (
-              <div style={{ marginTop: '1.8rem' }}>
-                <p style={{ fontSize: '0.72rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '0.8rem' }}>
-                  The guest's original note
-                </p>
-                <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-                  {testimonial.cards.map((card, i) => (
-                    <button
-                      key={i}
-                      onClick={() => setActive(card)}
-                      aria-label={`Enlarge ${card.alt}`}
-                      style={{
-                        padding: 0, border: '1px solid rgba(139,107,74,0.3)', background: 'none',
-                        cursor: 'zoom-in', width: 110, height: 140, overflow: 'hidden',
-                        boxShadow: '0 6px 18px rgba(26,46,26,0.12)',
-                        transition: 'transform var(--transition)',
-                      }}
-                      onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)' }}
-                      onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)' }}
-                    >
-                      <img src={card.src} alt={card.alt} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block' }} />
-                    </button>
-                  ))}
-                </div>
+          {/* Controls — only when there is more than one story */}
+          {count > 1 && (
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1.5rem', marginTop: '3.5rem' }}>
+              <button onClick={() => go(-1)} aria-label="Previous story" style={navBtn}
+                onMouseEnter={e => { e.currentTarget.style.background = 'var(--forest)'; e.currentTarget.style.color = 'var(--cream)' }}
+                onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'var(--forest)' }}
+              >←</button>
+              <div style={{ display: 'flex', gap: '0.6rem' }}>
+                {stories.map((s, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setIndex(i)}
+                    aria-label={`Story ${i + 1}${s.name ? ` – ${s.name}` : ''}`}
+                    aria-current={i === index ? 'true' : undefined}
+                    style={{
+                      width: i === index ? 28 : 10, height: 10, borderRadius: 5, padding: 0, border: 'none',
+                      background: i === index ? 'var(--gold)' : 'var(--earth-light)',
+                      opacity: i === index ? 1 : 0.5, cursor: 'pointer', transition: 'all var(--transition)',
+                    }}
+                  />
+                ))}
               </div>
-            )}
-          </figure>
+              <button onClick={() => go(1)} aria-label="Next story" style={navBtn}
+                onMouseEnter={e => { e.currentTarget.style.background = 'var(--forest)'; e.currentTarget.style.color = 'var(--cream)' }}
+                onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'var(--forest)' }}
+              >→</button>
+            </div>
+          )}
         </div>
       </div>
-      {active && (
+
+      {/* Full-screen view */}
+      {zoomed && (
         <div
-          role="dialog" aria-modal="true" aria-label={active.alt}
-          onClick={() => setActive(null)}
+          role="dialog" aria-modal="true" aria-label={zoomed.alt}
+          onClick={() => setZoomed(null)}
           style={{
             position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(0,0,0,0.92)',
             display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem',
           }}
         >
-          <img src={active.src} alt={active.alt} onClick={e => e.stopPropagation()}
-            style={{ maxWidth: '90vw', maxHeight: '88vh', objectFit: 'contain' }} />
+          <img src={zoomed.src} alt={zoomed.alt} onClick={e => e.stopPropagation()}
+            style={{ maxWidth: '94vw', maxHeight: '90vh', objectFit: 'contain' }} />
           <button
-            onClick={() => setActive(null)} aria-label="Close"
+            onClick={() => setZoomed(null)} aria-label="Close"
             style={{
               position: 'fixed', top: '1.5rem', right: '1.5rem', width: 40, height: 40, borderRadius: '50%',
               background: 'rgba(255,255,255,0.1)', border: 'none', color: '#fff', fontSize: '1.2rem', cursor: 'pointer',
@@ -597,9 +685,14 @@ function Testimonial() {
       )}
 
       <style>{`
+        @keyframes storyIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+        @media (prefers-reduced-motion: reduce) { .story-grid { animation: none !important; } }
         @media (max-width: 860px) {
-          .testimonial-grid { grid-template-columns: 1fr !important; gap: 3rem !important; }
-          .testimonial-grid img { aspect-ratio: 4 / 3 !important; }
+          .story-grid { grid-template-columns: 1fr !important; gap: 3rem !important; }
+          .story-grid > button img[style*="4 / 5"] { aspect-ratio: 4 / 3 !important; }
+        }
+        @media (max-width: 480px) {
+          .story-result { grid-template-columns: 1fr !important; gap: 0.2rem !important; }
         }
       `}</style>
     </section>
@@ -1122,7 +1215,7 @@ export default function App() {
         <Programs />
         <Conditions />
         <Retreat />
-        <Testimonial />
+        <Stories />
         <Gallery />
         <Nearby />
         <Team />
